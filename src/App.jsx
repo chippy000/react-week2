@@ -1,6 +1,4 @@
 import { useEffect, useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import axios from 'axios'
 
 const {VITE_API_BASE , VITE_API_PATH} = import.meta.env;
@@ -101,11 +99,10 @@ function App() {
       </div>): 
       <div className='container'>
         <button
-          className="btn btn-danger mb-5"
+          className={`btn mb-5 mt-3 ${isAuth ? 'btn-success' : 'btn-danger'}`} 
           type="button"
-          onClick={() => checkLogin()}
         >
-          確認是否登入
+          確認是否登入:{isAuth ? '已登入' : '登入失敗'}
         </button>
         <div className="row mt-5">
             <div className="col-md-6">
